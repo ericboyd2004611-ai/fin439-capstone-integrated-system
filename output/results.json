@@ -1,0 +1,134 @@
+{
+  "settings": {
+    "discount_rate": 0.15,
+    "exit_ebitda_multiple": 6.0,
+    "price_usd": 9.21,
+    "stress_scenario": "Central illustrative",
+    "basket": "SMR-type group (SMR, OKLO, XE, NNE)",
+    "nlr_weight_override": null
+  },
+  "corporate": {
+    "as_of": "2026-09-01",
+    "price_usd": 9.21,
+    "scenarios": [
+      {
+        "scenario": "Delayed",
+        "value_per_share": 0.0,
+        "gap": -1.0,
+        "funding_net_m": 2631.7431541645974
+      },
+      {
+        "scenario": "Central illustrative",
+        "value_per_share": 0.0,
+        "gap": -1.0,
+        "funding_net_m": 2607.9638167916637
+      },
+      {
+        "scenario": "Stronger execution",
+        "value_per_share": 6.772141626066317,
+        "gap": -0.264696891849477,
+        "funding_net_m": 42.480943490242055
+      }
+    ],
+    "envelope": [
+      0.0,
+      6.772141626066317
+    ],
+    "direct_smr": "DO NOT INITIATE"
+  },
+  "bridge": {
+    "basket": "SMR-type group (SMR, OKLO, XE, NNE)",
+    "basket_weight_in_nlr": 0.0925,
+    "holdings_as_of": "2026-12-09",
+    "stress_scenario": "Central illustrative",
+    "smr_gap": -1.0,
+    "nlr_jump": -0.0925
+  },
+  "investment": {
+    "names": [
+      "XLE",
+      "XOP",
+      "AMLP",
+      "ICLN",
+      "NLR"
+    ],
+    "as_of": "2026-09",
+    "months": 60,
+    "weights": {
+      "XLE": 0.15,
+      "XOP": 0.0,
+      "AMLP": 0.4,
+      "ICLN": 0.25,
+      "NLR": 0.2
+    },
+    "expected_return": 0.15198581097695804,
+    "volatility": 0.17138329677757605,
+    "mandate": {
+      "checks": {
+        "weights sum to 100%": true,
+        "long-only (no weight below 0)": true,
+        "no fund above 40%": true,
+        "expected return at least 8.0%": true
+      },
+      "passes": true,
+      "failed_rules": []
+    },
+    "verdict": "PILOT",
+    "max_drawdown": -0.11751475590720994,
+    "trough_month": "2022-06",
+    "stressed_max_drawdown": -0.1327762553760672,
+    "stop_limit": -0.25,
+    "stop_passes": true
+  },
+  "cross_component_test": {
+    "nlr_jump_to_breach_stop": -0.8029935134218296,
+    "basket_weight_to_breach_stop": 0.8029935134218296,
+    "actual_basket_weight": 0.0925,
+    "nlr_return_cut_to_change_mix": 0.36,
+    "lookthrough_return_cut_one_year": 0.0925,
+    "contradiction_changes_action": false
+  },
+  "interface_audit": [
+    {
+      "interface": "Valuation date vs sleeve prices",
+      "contract": "within 31 days",
+      "actual": "2026-09-01 vs 2026-09 (29 days)",
+      "status": "PASS",
+      "consequence": "Gap measured against a price the sleeve never saw"
+    },
+    {
+      "interface": "NLR holdings date vs sleeve prices",
+      "contract": "within 31 days",
+      "actual": "2026-12-09 vs 2026-09 (70 days)",
+      "status": "FLAG",
+      "consequence": "Look-through weight may not be the weight the sleeve held"
+    },
+    {
+      "interface": "Currency/scale",
+      "contract": "USD per share; decimals",
+      "actual": "USD per share; decimals",
+      "status": "PASS",
+      "consequence": "-"
+    },
+    {
+      "interface": "Gap sign and floor",
+      "contract": "value/price - 1, floored at -100%",
+      "actual": "-1.0000",
+      "status": "PASS",
+      "consequence": "Loss larger than the position"
+    },
+    {
+      "interface": "Entity",
+      "contract": "SMR in NLR holdings file",
+      "actual": "SMR present",
+      "status": "PASS",
+      "consequence": "-"
+    }
+  ],
+  "decision": {
+    "direct_smr": "DO NOT INITIATE",
+    "sleeve": "PILOT at XLE 15 / XOP 0 / AMLP 40 / ICLN 25 / NLR 20",
+    "system": "APPROVE WITH NAMED LIMITATION",
+    "system_reason": "1 interface date gap(s) flagged; the conclusion holds across the tested range."
+  }
+}

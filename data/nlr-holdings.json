@@ -1,0 +1,19 @@
+{
+  "fund": "NLR (VanEck Uranium and Nuclear ETF)",
+  "source": "VanEck NLR fund page, Daily Holdings table",
+  "source_url": "https://www.vaneck.com/us/en/etfs/uranium-and-nuclear-tech-etf-nlr/",
+  "as_of": "2026-12-09",
+  "units": "decimal share of NLR net assets",
+  "holdings": {
+    "SMR": 0.0191,
+    "OKLO": 0.0345,
+    "XE": 0.0306,
+    "NNE": 0.0083
+  },
+  "baskets": {
+    "SMR only": ["SMR"],
+    "SMR-type group (SMR, OKLO, XE, NNE)": ["SMR", "OKLO", "XE", "NNE"]
+  },
+  "assumption": "The SMR-type group is a stress proxy: it ASSUMES the other pre-revenue reactor developers carry the same value-to-price gap as NuScale. That is not a valuation of OKLO, XE or NNE.",
+  "known_gap": "Holdings are dated 2026-12-09; the sleeve prices end 2026-09-30 and the NuScale valuation is dated 2026-09-01. Holdings near 2026-09-30 were not retrieved."
+}

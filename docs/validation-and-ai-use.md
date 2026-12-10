@@ -1,0 +1,98 @@
+# Validation and AI-Use Record — Capstone
+
+> **AI use:** I used Claude (Anthropic), Claude Opus 5.5 in the Claude app (2026-12-10), to write the code, run the tests and draft this record at my direction. The system's disclosure reader calls Purdue GenAI Studio (`gpt-oss:120b`). **The analysis and the decision are mine.**
+>
+> **Education, not investment advice.**
+
+Items marked **(student)** are mine to complete; nothing in them was written by AI.
+
+## 1. Sources and as-of boundary
+
+| Input | Source | As of | Definition / transformation |
+|---|---|---|---|
+| NuScale balances, diluted share inputs | SEC 10-Q (link in README) | 2026-06-30 | Class A + exchangeable units + options + RSUs (Project 1) |
+| SMR price | stockanalysis.com, Yahoo cross-check | close 2026-09-01 | USD per share |
+| Scenario economics, 15% discount rate, 6.0x exit | Project 1 assumptions | — | Labeled assumptions, not guidance |
+| ETF prices | `investment/data/DATA-SOURCE.md` | month-ends 2021-09 to 2026-09 | Simple monthly returns; arithmetic mean × 12 |
+| NLR holdings | VanEck NLR page, Daily Holdings | 2026-12-09 | Decimal share of net assets |
+| SMR value gap | computed | — | value/price − 1, floored at −100% |
+| NLR jump | computed | — | basket share × gap, applied once in the trough month |
+
+No licensed or private data; no credentials are committed (`.env` is git-ignored; `.env.example` has empty names).
+
+## 2. Known answers
+
+| Test | Expected (published) | Result |
+|---|---|---|
+| Project 1 engine reproduces Project 1 submitted output | Delayed 0, Central 0, Stronger 6.772141626066317 | PASS (`test_project1_known_answer_reproduced`) |
+| Project 2 engine reproduces Project 2 submitted output | 15/0/40/25/20, PILOT | PASS (`test_project2_known_answer_reproduced`) |
+| Reconcile Project 1 engine to a published training case (e.g. Week 3 FCFF) | per course case | **Not done — limitation carried from Project 1 feedback** |
+
+## 3. Tests (`python -m pytest -q` → 15 passed)
+
+Bridge arithmetic and source fields; gap floor; bigger basket → deeper drawdown; price change flows end to end; breach solve consistent on both sides; interface audit flags the stale holdings; engine refuses a discount rate below terminal growth; AI guard accepts a verbatim quote, rejects an invented quote, rejects a number not in its quote, accepts $ millions and code fences, rejects prose and extra keys; missing API key gives a safe error.
+
+## 4. Cross-component test (required item 5)
+
+**Contradiction:** the corporate component says SMR is overpriced (gap −26% to −100%); the investment component holds NLR, which owns SMR, at 20%. **Test:** does the contradiction change the action?
+
+| Channel | Needed to change the action | Actual | Changes action? |
+|---|---|---|---|
+| Jump loss vs −25% stop | NLR −80.3% in one month | NLR −9.25% (group) / −1.91% (SMR only) | No |
+| Expected-return channel | NLR return cut of 36.0 pts | ≤ 9.25 pts if the gap closes in a year | No |
+| NLR at the 40% cap | stop breach at NLR −33.2% | −9.25% | No |
+
+**Shared-input finding:** both components use SMR's market price — Project 1 as the denominator of the gap, Project 2 inside NLR's price history. Their "agreement" about nuclear risk is not two independent confirmations. The bridge adds information the price history lacks (a fundamental downside jump); it does not re-use the same evidence.
+
+## 5. Interface audit
+
+| Interface | Contract | Actual | Status |
+|---|---|---|---|
+| Valuation date vs sleeve prices | within 31 days | 2026-09-01 vs 2026-09-30 (29 days) | PASS |
+| NLR holdings date vs sleeve prices | within 31 days | 2026-12-09 vs 2026-09-30 (70 days) | **FLAG → named limitation** |
+| Currency/scale | USD/share; decimals | same | PASS |
+| Gap sign/floor | value/price − 1 ≥ −100% | −1.0000 (Central) | PASS |
+| Entity | SMR in holdings file | present | PASS |
+
+## 6. Failure budget (top three)
+
+| # | Failure mode | Decision impact | Decisive test | Response |
+|---:|---|---|---|---|
+| 1 | Holdings weights wrong for 2026-09 | Could understate the jump | Breach needs ~80% SMR-type weight vs 9.25% | Named limitation; refresh trigger |
+| 2 | Project 1 valuation too pessimistic | Direct-SMR decision could flip | Changed-input record (§8); sidebar sensitivities | Re-underwrite trigger |
+| 3 | AI reader invents a binding order | False re-underwrite signal | Guard: quote must be verbatim; numbers inside the quote | Guard tests; challenged case (§7.3) |
+
+## 7. AI use and checks
+
+### 7.1 Named tools
+- **Claude Opus 5.5** (Anthropic, Claude app), 2026-12-10: wrote `system.py`, `ai_component.py`, `app.py`, `changed_input.py`, tests and drafts of every document, at my direction.
+- **Purdue GenAI Studio**, model `gpt-oss:120b` via `https://genai.rcac.purdue.edu/api/chat/completions` (or manual protocol): the in-system disclosure reader.
+
+### 7.2 Material AI-output checks (Claude)
+| AI claim / suggestion | Check | Disposition |
+|---|---|---|
+| "The capstone needs no Edition A/B" (carried from my Project 2 chat) | Local course files said the opposite; checked the instructor's GitHub: commit `bb73c5f` (2026-11-10) retired the capstone Edition A checkpoint | **Accepted after verification** |
+| "SMR is an NLR holding, so the link is material" | VanEck holdings confirm SMR (1.91%); but the optimizer test showed a 36-pt return cut is needed to move the mix | **Qualified:** link is real, not material through returns; redesigned to the risk channel |
+| Risk channel would be material | Bisection solve: stop breaks only at NLR −80.3% | **Corrected:** reported as "not material at today's weights" instead of claiming it drives the sleeve |
+
+### 7.3 AI component — guard and challenged case (required item 3)
+- **Load-bearing role:** the model reads disclosure prose and returns binding orders, equity raises and runway language. These set the trigger status (re-underwrite NuScale; refresh share count; treat Delayed as base). Regex cannot tell a *binding* order from an MOU or a "prospective customer".
+- **Guard:** JSON schema; each quote must appear word-for-word in the pasted text; each reported number must appear inside its own quote. Rejected items never set a trigger.
+- **Guard demonstration (development, synthetic test text):** a reply claiming **12** modules where the text said **6** was rejected ("modules=12 does not appear in its quote"); the equity-raise item in the same reply was accepted.
+- **Challenged case on real filing text (student):** source URL/date: ____ · model reply: ____ · what I challenged and why: ____ · guard result: ____ · my disposition (accepted / qualified / corrected / rejected): ____
+
+## 8. Locked Changed-Input Record
+
+See `docs/locked-changed-input-record.md` (prediction written by me with AI off and committed before the run) and `output/changed-input-result.json` (lock commit, timestamps, before/after, decision effect). **(student)**
+
+## 9. Cold run (student)
+
+Fresh folder or second machine, README only: environment ____ · commands ____ · elapsed ____ · first failure ____ · response ____ · reached `output/visible-output.md` / app: ____
+
+## 10. Limitations that drive action
+
+Date mismatch → refresh requirement in the committee ask. Proxy basket → reported both ways (group and SMR only). No published known-answer reconciliation for the Project 1 engine → the direct-SMR "do not initiate" rests on Project 1's conditional valuation, which is why its reversal triggers are explicit.
+
+## 11. Student review
+
+What I checked myself: ____ · Student edits to AI drafts: ____
