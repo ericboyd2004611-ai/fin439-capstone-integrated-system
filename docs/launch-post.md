@@ -41,7 +41,9 @@ The system contains one generative-AI component. You paste text from a NuScale f
 
 Ordinary code can't do this well. The hard part is telling a binding contract apart from a "strategic partnership" or a "prospective customer."
 
-I don't trust the model's answers on their own, so a guard checks every one. Each quote has to appear word for word in the text I pasted, and each number has to appear inside its quote. In testing, the guard caught a reply that claimed 12 reactor modules when the text said 6. That reply never set off a trigger.
+I don't trust the model's answers on their own, so a guard checks every one. Each quote has to appear word for word in the text I pasted, and each number has to appear inside its quote. In testing, the guard caught a reply that claimed 12 reactor modules when the text said 6.
+
+The real test was more interesting. I gave it NuScale's actual 10-Q paragraphs on its 2026 stock sales. Every quote was real, so the guard passed it, and it even handled the filing's "in thousands" units correctly. But it reported gross proceeds ($962 million) where the cash that matters is net ($947 million), and it listed the quarter and the six-month total as two separate raises, which would double-count to almost $2 billion. Its dilution alert also fired for shares my valuation already counted. A guard can prove the words are real; it can't prove the reading is right. That part stayed my job.
 
 I also used Claude to write most of the code, and I checked its claims as well. It told me the assignment didn't require a step that my local course files said it did. I verified that against my professor's GitHub, where a dated change confirmed it. It suggested NuScale's valuation would matter to the portfolio. The tests said otherwise, so I changed the design and reported the result honestly instead of forcing the link.
 

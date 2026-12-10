@@ -79,7 +79,20 @@ Bridge arithmetic and source fields; gap floor; bigger basket → deeper drawdow
 - **Load-bearing role:** the model reads disclosure prose and returns binding orders, equity raises and runway language. These set the trigger status (re-underwrite NuScale; refresh share count; treat Delayed as base). Regex cannot tell a *binding* order from an MOU or a "prospective customer".
 - **Guard:** JSON schema; each quote must appear word-for-word in the pasted text; each reported number must appear inside its own quote. Rejected items never set a trigger.
 - **Guard demonstration (development, synthetic test text):** a reply claiming **12** modules where the text said **6** was rejected ("modules=12 does not appear in its quote"); the equity-raise item in the same reply was accepted.
-- **Challenged case on real filing text (student):** source URL/date: ____ · model reply: ____ · what I challenged and why: ____ · guard result: ____ · my disposition (accepted / qualified / corrected / rejected): ____
+- **Challenged case on real filing text (run 2026-12-10, Purdue GenAI Studio API, `gpt-oss:120b`):**
+  - **Source:** NuScale 10-Q for the quarter ended 2026-06-30, Notes to the financial statements, 2026 ATM Program paragraphs plus the "(in thousands, except shares and per share amounts)" header — https://www.sec.gov/Archives/edgar/data/1822966/000182296626000085/smr-20260630.htm
+  - **Model reply:** no binding orders; two equity raises — `amount_usd_m: 962.068` (three-month quote) and `amount_usd_m: 1000` (six-month quote); no going-concern language. **Guard result: OK** (both quotes verbatim; numbers inside their quotes).
+  - **What I checked against the filing myself, and my dispositions:**
+
+| AI output | My check | Disposition |
+|---|---|---|
+| Amounts in $ millions (962.068; 1000) | Header says "in thousands": $962,068 thousand = $962.1 million | **Accepted** — units correct |
+| $962.1m raised in the quarter | That is **gross**; **net** proceeds were $947,214 thousand = $947.2m, the cash that matters for funding | **Corrected** to net $947.2m |
+| Two separate raises ($962.1m and $1,000m) | The six-month total includes the three-month sales; adding them double-counts to ~$1.96bn. One program: $1,000m gross / $984.5m net | **Qualified** — one raise, not two |
+| Dilution trigger FIRED ("refresh the diluted share count") | Program completed in June; Project 1's share count (410,367,790 Class A) is measured at 2026-06-30, so these shares are already included | **Qualified** — flag valid, no refresh needed for this disclosure |
+| No binding orders; no going-concern/runway language | Correct for this text | **Accepted** |
+
+  - **What this shows about the guard:** it verifies that quotes and numbers are real, but it cannot catch gross-vs-net choice, overlapping periods, or whether a fired trigger is already reflected in the model. Those need my reading of the filing. Response: the trigger text tells the analyst to *check* the share count, not to change it automatically; the guard limitation is listed in §10.
 
 ## 8. Locked Changed-Input Record
 
@@ -91,7 +104,7 @@ Fresh folder or second machine, README only: environment ____ · commands ____ �
 
 ## 10. Limitations that drive action
 
-Date mismatch → refresh requirement in the committee ask. Proxy basket → reported both ways (group and SMR only). No published known-answer reconciliation for the Project 1 engine → the direct-SMR "do not initiate" rests on Project 1's conditional valuation, which is why its reversal triggers are explicit.
+Date mismatch → refresh requirement in the committee ask. AI guard checks provenance, not meaning (gross vs net, overlapping periods, already-counted shares — §7.3) → every fired trigger is a prompt for analyst review, never an automatic model change. Proxy basket → reported both ways (group and SMR only). No published known-answer reconciliation for the Project 1 engine → the direct-SMR "do not initiate" rests on Project 1's conditional valuation, which is why its reversal triggers are explicit.
 
 ## 11. Student review
 
