@@ -4,7 +4,7 @@
 >
 > **Education, not investment advice.** This is a student project built on historical data and stated assumptions.
 
-*DRAFT — student edits pending.*
+*Draft*
 
 This semester in FIN 439 at Purdue I built two separate tools. The first valued **NuScale Power (SMR)**, a company designing small modular nuclear reactors. My conclusion was blunt: under every scenario I could defend, the equity was worth less than its $9.21 share price. Two of my three cases came out at zero, because the company would need billions of dollars of new funding before its reactors earn money. The best case reached $6.77.
 

@@ -100,7 +100,11 @@ See `docs/locked-changed-input-record.md` (prediction written by me with AI off,
 
 ## 9. Cold run (student)
 
-Fresh folder or second machine, README only: environment ____ · commands ____ · elapsed ____ · first failure ____ · response ____ · reached `output/visible-output.md` / app: ____
+I ran the project on my MacBook with Anaconda installed. I followed the README instructions by creating a virtual environment, activating it, installing the requirements, and running the tests. The process took approximately five minutes, and all 15 tests passed.
+
+I encountered three issues. First, I opened Terminal in the wrong directory, which I fixed by navigating to the Capstone folder. Second, editing the configuration file on GitHub introduced extra brackets; the format was corrected by Claude at my request without changing the input values, and I verified the fixed file on GitHub. Third, I had to run git pull to synchronize my local files with GitHub.
+
+I successfully accessed the application at localhost:8501 and confirmed that its decisions matched output/visible-output.md. This was my first installation of the project on my MacBook, but I did not test it on a separate machine.
 
 ## 10. Limitations that drive action
 
@@ -108,4 +112,8 @@ Date mismatch → refresh requirement in the committee ask. AI guard checks prov
 
 ## 11. Student review
 
-What I checked myself: ____ · Student edits to AI drafts: ____
+I checked the 10-Q filing and confirmed the gross proceeds of $962,068 thousand, net proceeds of $947,214 thousand, and the ATM Program's completion in June 2026. I also checked that the financial figures were reported in thousands.
+
+I committed my locked prediction before running the changed-input test, compared my prediction with the actual results, and completed the reconciliation. I also reviewed the JSON configuration file on GitHub.
+
+Student edits to AI drafts: edited the launch-post draft marker.
