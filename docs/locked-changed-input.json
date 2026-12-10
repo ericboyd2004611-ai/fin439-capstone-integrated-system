@@ -1,3 +1,1 @@
-{
- {"input": "exit_ebitda_multiple", "old": 6.0, "new": 12.0, "units": "x EBITDA"}
-}
+{"input": "exit_ebitda_multiple", "old": 6.0, "new": 12.0, "units": "x EBITDA"}
