@@ -1,6 +1,3 @@
 {
-  "input": "CHOOSE ONE: discount_rate | exit_ebitda_multiple | price_usd | stress_scenario | basket",
-  "old": "the model's current value (see system.py DEFAULTS)",
-  "new": "your changed value",
-  "units": "e.g. decimal, x, USD, scenario name"
+ {"input": "exit_ebitda_multiple", "old": 6.0, "new": 12.0, "units": "x EBITDA"}
 }
