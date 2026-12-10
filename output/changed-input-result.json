@@ -1,0 +1,31 @@
+{
+  "locked_commit": "766959a4238bdf4adebe26b9fc70d2840a5eb949",
+  "commit_time": "2026-12-10T14:01:37-05:00",
+  "run_time": "2026-12-10T14:06:44-05:00",
+  "input": "exit_ebitda_multiple",
+  "old": 6.0,
+  "new": 12.0,
+  "units": "x EBITDA",
+  "before": {
+    "direct_smr": "DO NOT INITIATE",
+    "sleeve": "PILOT at XLE 15 / XOP 0 / AMLP 40 / ICLN 25 / NLR 20",
+    "system": "APPROVE WITH NAMED LIMITATION",
+    "best_case_value_per_share": 6.772141626066317,
+    "smr_gap_in_bridge": -1.0,
+    "nlr_jump": -0.0925,
+    "stressed_max_drawdown": -0.1327762553760672,
+    "stop_passes": true,
+    "contradiction_changes_action": false
+  },
+  "after": {
+    "direct_smr": "DO NOT INITIATE",
+    "sleeve": "PILOT at XLE 15 / XOP 0 / AMLP 40 / ICLN 25 / NLR 20",
+    "system": "APPROVE WITH NAMED LIMITATION",
+    "best_case_value_per_share": 11.273391076211025,
+    "smr_gap_in_bridge": -1.0,
+    "nlr_jump": -0.0925,
+    "stressed_max_drawdown": -0.1327762553760672,
+    "stop_passes": true,
+    "contradiction_changes_action": false
+  }
+}

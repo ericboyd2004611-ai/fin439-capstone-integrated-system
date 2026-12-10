@@ -17,11 +17,25 @@
 
 ## Part 2 — Lock evidence (filled after the run from `output/changed-input-result.json`)
 
-- Lock commit hash: ____  Commit time: ____  Run time: ____
+- Lock commit hash: `766959a4238bdf4adebe26b9fc70d2840a5eb949`  Commit time: 2026-12-10T14:01:37-05:00  Run time: 2026-12-10T14:06:44-05:00
+- Changed: `exit_ebitda_multiple` 6.0 -> 12.0 x EBITDA
+- Saved result: `output/changed-input-result.json`
 
 ## Part 3 — Actual result (paste the table `changed_input.py` prints)
 
+| Result | Before | After |
+|---|---|---|
+| direct_smr | DO NOT INITIATE | DO NOT INITIATE |
+| sleeve | PILOT at XLE 15 / XOP 0 / AMLP 40 / ICLN 25 / NLR 20 | PILOT at XLE 15 / XOP 0 / AMLP 40 / ICLN 25 / NLR 20 |
+| system | APPROVE WITH NAMED LIMITATION | APPROVE WITH NAMED LIMITATION |
+| best_case_value_per_share | 6.7721 | 11.2734 |
+| smr_gap_in_bridge | -100.00% | -100.00% |
+| nlr_jump | -9.25% | -9.25% |
+| stressed_max_drawdown | -13.28% | -13.28% |
+| stop_passes | True | True |
+| contradiction_changes_action | False | False |
+
 ## Part 4 — Reconciliation (written by me)
 
-- Direction matched? ____  Size matched? ____  Decision effect matched? ____
-- **Diagnosis** (where my prediction was wrong and why, or why the action did not change): ____________
+- Direction matched? Mostly  Size matched? Partially  Decision effect matched? Partially
+- **Diagnosis** (where my prediction was wrong and why, or why the action did not change): I correctly predicted that increasing the exit EBITDA multiple would increase the best-case valuation, but I overestimated the size of the increase. The value increased from $6.77 to $11.27, which was below my predicted range of $12–$15 and fell short of the $11.51 threshold. Because of this, Direct SMR remained DO NOT INITIATE. I correctly predicted that the central SMR gap, NLR jump, and stressed drawdown would remain unchanged at -100%, -9.25%, and -13.28%, respectively. The sleeve remained PILOT because the stressed drawdown stayed within the -25% stop. Since neither investment decision changed, the system verdict remained APPROVE WITH NAMED LIMITATION. This shows that the valuation is sensitive to the exit EBITDA multiple, but the increase was not large enough to change the system's recommendations.

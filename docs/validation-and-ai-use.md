@@ -83,7 +83,7 @@ Bridge arithmetic and source fields; gap floor; bigger basket → deeper drawdow
 
 ## 8. Locked Changed-Input Record
 
-See `docs/locked-changed-input-record.md` (prediction written by me with AI off and committed before the run) and `output/changed-input-result.json` (lock commit, timestamps, before/after, decision effect). **(student)**
+See `docs/locked-changed-input-record.md` (prediction written by me with AI off, committed `766959a` at 2026-12-10 14:01:37 ET, before the run at 14:06:44 ET) and `output/changed-input-result.json`. Input: exit EBITDA multiple 6.0x → 12.0x. Result: best-case value $6.77 → $11.27, below the $11.51 hurdle; SMR gap, NLR jump (−9.25%) and stressed drawdown (−13.28%) unchanged; no decision changed. My reconciliation and diagnosis are in Part 4 of the record.
 
 ## 9. Cold run (student)
 

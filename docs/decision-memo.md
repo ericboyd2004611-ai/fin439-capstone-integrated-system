@@ -35,7 +35,7 @@ Project 1 said NuScale's equity is worth less than its price. Project 2 holds NL
 
 | Assumption | Base | Effect if wrong |
 |---|---|---|
-| NuScale module price, margin, timing, 15% discount rate, 6.0x exit | Project 1 assumptions | A lower discount rate or higher exit multiple can lift the strong case above the $11.51 initiation hurdle (1.25 × $9.21) — test in the app sidebar |
+| NuScale module price, margin, timing, 15% discount rate, 6.0x exit | Project 1 assumptions | Locked changed-input test: doubling the exit multiple to 12.0x lifts the strong case from $6.77 to **$11.27**, about 2% below the $11.51 hurdle (1.25 × $9.21). No decision changed, but the direct-SMR call is close to the line on this unbenchmarked assumption |
 | OKLO, XE, NNE share SMR's gap | Stress proxy, not a valuation | With SMR alone, the NLR jump is only −1.91% |
 | One-month jump at the 2022-06 trough | Stress design | Does not model contagion to XLE/AMLP/ICLN |
 | NLR weight | 20% | At NLR 40% (the cap), the stressed drawdown is −18.72%; still inside the stop |
@@ -45,7 +45,7 @@ Project 1 said NuScale's equity is worth less than its price. Project 2 holds NL
 | Trigger | Monitor | Action |
 |---|---|---|
 | A **binding** NuScale module order is disclosed (AI reader, guard-verified quote) | Each 10-Q/8-K | Re-underwrite Project 1 with the order's price and timing; revisit "do not initiate" |
-| Best-case value ≥ **$11.51** (25% above $9.21) | Each valuation update | Reconsider a direct position |
+| Best-case value ≥ **$11.51** (25% above $9.21); a 12x exit multiple already reaches $11.27 | Each valuation update; benchmark the exit multiple to peers | Reconsider a direct position |
 | SMR-type share of NLR rises so that the stressed drawdown breaches −25% | Holdings refresh each quarter | Cut NLR toward the 10% tolerance floor |
 | Sleeve 12-month volatility ≥ 25% (Project 2 signal) | Monthly | Pause the pilot for review |
 | Holdings and price dates more than 31 days apart | Each run (interface audit) | Do not use the system's sleeve conclusion until refreshed |
