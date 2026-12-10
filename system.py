@@ -105,6 +105,8 @@ def investment_component(link, s):
         weights = list(weights)
         weights[nlr] += delta
         weights[names.index("XLE")] -= delta
+        if min(weights) < -1e-12:
+            raise ValueError("NLR what-if would push XLE below 0% (long-only mandate); max NLR is 35%.")
     bt = P.backtest(weights, returns)
     perf = P.performance(bt["path"], bt["net_returns"])
     path, peak, trough, worst = bt["path"], 0.0, 0, 0.0

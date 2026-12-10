@@ -38,7 +38,7 @@ Project 1 said NuScale's equity is worth less than its price. Project 2 holds NL
 | NuScale module price, margin, timing, 15% discount rate, 6.0x exit | Project 1 assumptions | Locked changed-input test: doubling the exit multiple to 12.0x lifts the strong case from $6.77 to **$11.27**, about 2% below the $11.51 hurdle (1.25 × $9.21). No decision changed, but the direct-SMR call is close to the line on this unbenchmarked assumption |
 | OKLO, XE, NNE share SMR's gap | Stress proxy, not a valuation | With SMR alone, the NLR jump is only −1.91% |
 | One-month jump at the 2022-06 trough | Stress design | Does not model contagion to XLE/AMLP/ICLN |
-| NLR weight | 20% | At NLR 40% (the cap), the stressed drawdown is −18.72%; still inside the stop |
+| NLR weight | 20% | At NLR 35% (the most NLR can rise funded from XLE without going short), the stressed drawdown is −16.64%; still inside the stop |
 
 ## 5. Risks, monitoring and reversal triggers
 

@@ -40,7 +40,7 @@ Bridge arithmetic and source fields; gap floor; bigger basket → deeper drawdow
 |---|---|---|---|
 | Jump loss vs −25% stop | NLR −80.3% in one month | NLR −9.25% (group) / −1.91% (SMR only) | No |
 | Expected-return channel | NLR return cut of 36.0 pts | ≤ 9.25 pts if the gap closes in a year | No |
-| NLR at the 40% cap | stop breach at NLR −33.2% | −9.25% | No |
+| NLR at 35% (XLE at 0%, the long-only limit of the what-if) | stop breach at NLR −46.1% | −9.25% | No |
 
 **Shared-input finding:** both components use SMR's market price — Project 1 as the denominator of the gap, Project 2 inside NLR's price history. Their "agreement" about nuclear risk is not two independent confirmations. The bridge adds information the price history lacks (a fundamental downside jump); it does not re-use the same evidence.
 

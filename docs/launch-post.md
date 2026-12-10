@@ -28,7 +28,7 @@ The portfolio tool then adds that shock in the worst month of its history (June 
 
 Nothing changed. The portfolio's worst drawdown went from −11.8% to −13.3%. That's far from the −25% stop, and the recommended mix and the pilot decision stayed the same.
 
-So I ran the problem backwards. How big would the shock need to be? NLR would have to fall **80% in one month** to break the stop. Even pushing NLR to the 40% cap, it would take a 33% one-month drop. I also tried a second route, cutting NLR's expected return. The portfolio search wouldn't pick a different mix until NLR's expected return fell by 36 percentage points. That's because the search picks the *lowest-risk* mix that clears 8%, and past that hurdle, extra return doesn't change the choice.
+So I ran the problem backwards. How big would the shock need to be? NLR would have to fall **80% in one month** to break the stop. Even raising NLR to 35%, as far as it can go without shorting another fund, it would take a 46% one-month drop. I also tried a second route, cutting NLR's expected return. The portfolio search wouldn't pick a different mix until NLR's expected return fell by 36 percentage points. That's because the search picks the *lowest-risk* mix that clears 8%, and past that hurdle, extra return doesn't change the choice.
 
 I had expected my bearish NuScale call to force a change in the portfolio. Instead the system showed why it doesn't: **a diversified fund dilutes single-name risk.** The NuScale view decides whether to buy the stock directly (don't), not how to hold the fund. Those two answers don't conflict; they work together. If you want nuclear exposure, get it through the fund.
 
