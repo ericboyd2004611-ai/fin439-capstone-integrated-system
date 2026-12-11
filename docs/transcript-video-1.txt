@@ -1,0 +1,37 @@
+FIN 439 Capstone - Video 1: How I built it with AI
+URL: https://www.youtube.com/watch?v=USrRSEmAQG4
+Corrected transcript: started from YouTube auto-captions; finance terms, names, tickers and numbers corrected; filler words kept.
+
+[0:01] Quick note before I start. I use Claude uh to write the code and to draft my documentations at my direction and inside the system I use Purdue's GenAI
+[0:10] Studio to read company filings. Uh the analysis and decision are mine and this is education not investment advice. Um
+[0:17] so here's my capstone and what it's about. Uh in project one I looked at NuScale ticker SMR and decided it was worth less than its price which was $9.21.
+[0:27] Um, in project two, I built an energy ETF sleeve and recommended a pilot with 20% in NLR, a nuclear fund, and then I realized NLR actually owns NuScale.
+[0:38] So, the question was, if I'm negative on NuScale, should that change how I hold the fund? I put both projects together um into one system uh to find out.
+[0:50] So, here's how it fits together. Um, I kept both engines exactly as they were.
+[0:54] Uh the project one model gave NuScale a value per share. The system turns that into uh gap versus price uh runs it
+[1:03] through NuScale's weight inside NLR and then stress tests the project two sleeve against its minus 25%
+[1:11] uh drawdown limit. Um I used AI a lot so I think the most important thing to do
+[1:17] um is to see how I checked it. And I'll walk through three examples.
+[1:25] So the first one is about the assignment itself. For my project two work, the AI told me uh the capstone didn't need any Edition A or B. Uh but the course files
+[1:33] on my laptop said it did. Uh they even showed on no uh November uh window. So I didn't trust either one. Um I went to
+[1:41] the professor's GitHub and this commit from November 10th retired the capstone Edition A checkpoint. So the AI was
+[1:48] right, but I only accepted it once I checked the actual source.
+[1:54] Uh the second one changed my design. The AI assumed my uh NuScale view would matter for the sleeve since NLR holds
+[2:02] NuScale. I wanted to test that rather than just assume it. Uh turns out NuScale is only about 2% of NLR and the
+[2:10] whole group of small reactor companies is about 9%. When I lowered NLR's expected return, the portfolio didn't
+[2:17] change at all until I'd cut uh by 36 points. That's huge. So the link was real, it just wasn't material. So I
+[2:25] switched to a risk approach instead. Uh what if all four of those companies went to zero in one month? Even then, the
+[2:32] sleeve's worst drawdown only goes from about -11.8 to -13.3%.
+[2:39] And that change came from uh my own testing.
+[2:45] Uh the third check um is on the AI that uh I built into the system. Uh it reads NuScale's filings
+[2:54] and only [clears throat] looks for three things. Binding orders, stock sales, and any warnings about running out of cash.
+[3:00] Uh there's a guard that only accepts a quote if it shows up word for word in the text. Uh I gave it a real paragraph from NuScale's 10-Q about its 2026 stock
+[3:09] sales. Uh the guard passes it and honestly it got uh that was the tricky part right there. Uh the filing is in
+[3:17] the thousands and it correctly read 962,000 and about $962 million. Uh but when I read the filings myself, I found three things the guard can't catch.
+[3:27] First, the number is gross proceeds. Um the [clears throat] cash NuScale actually got uh was the net about 947
+[3:37] million. So, I corrected it. Second, uh it listed the quarter and the six-month total as two separate raises. Uh that
+[3:44] would double the count to almost two billion, and it's really one program, so I qualified that. And third, it flagged that I need to update the share count.
+[3:53] Uh but the program finished in June, and my share count is from June 30th, so those shares are already in there.
+[4:03] Uh so the main thing I learned in this is the guard can prove that words are real but it can't prove that the reading is right. Uh that's why every trigger in
+[4:10] the system just tells me to go look at something. It never changes the model on its own. And in all three cases, I trusted the results because I went back
+[4:17] to the original source, uh my professor's uh GitHub, um a test I could rerun, and the uh filing itself.

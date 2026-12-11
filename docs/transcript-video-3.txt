@@ -1,0 +1,36 @@
+FIN 439 Capstone - Video 3: Investment committee presentation
+URL: https://www.youtube.com/watch?v=Fwg5hPTIckY
+Corrected transcript: started from YouTube auto-captions; finance terms, names, tickers and numbers corrected; filler words kept.
+
+[0:01] Quick note before I start. I used Claude to write the code and to draft my documents at my direction. And inside the system, I used Purdue's GenAI
+[0:09] Studio to read company filings. The analysis and the decision are mine. And this is education, not investment advice. Hey everyone, I'm presenting
+[0:17] today as the lead analyst. You've already seen my two earlier recommendations, wait and see on NuScale and a no money pilot for the
+[0:24] energy sleeve. Today, I want one clear answer on both, plus a decision on whether this system is ready to be used.
+[0:31] So, I'm asking for three things. First, we don't buy NuScale directly. Second, we keep the sleeve's 12-month pilot just
+[0:37] as it is. 15 XLE, 0 XOP, 40 AMLP, 25 ICLN, and 20 NLR. And third, we approve this
+[0:45] system for decision-making with one limitation, and I'll explain. So, let me show you why. So my model values NuScale
+[0:54] somewhere between $0 and $6.77 a share and it's trading at $9.21. So even my best case is about a quarter below
+[1:02] the price. My rule is I'd want the value at least 25% above the price. So $11.51.
+[1:08] Now watch what happens when I bump the EBITDA multiple up to 12.
+[1:17] So, the best case gets to uh $11.27.
+[1:23] Uh that's still a little short. So, the decision to hold uh but it's closer than it looks and we'll come back to that later.
+[1:36] Now, the sleeve um NLR owns NuScale plus three similar companies about 9% of the fund. Um if all four went to zero in
+[1:43] one month, NLR drops about 9%. Uh if that happened in the sleeve's worst month of June 2022, the drawdown goes from
+[1:51] about -11.8 to -13.3. Uh we're still nowhere near our minus 25 limit. Um even if we bumped NLR up to 35%.
+[2:04] Which we can see here. Uh it would still be only -16.6. It would take NLR
+[2:11] falling about 8% in 80% in one month to break the limit.
+[2:21] So my two projects don't actually disagree. The NuScale view tells us whether to own the stock. It doesn't change how we hold the fund. The fund
+[2:30] spreads that risk out. And that's exactly why if we want uh nuclear exposure, NLR is the better way to get it.
+[2:43] Now where you should uh be careful first my NuScale value depends on assumptions uh reactor pricing timing
+[2:49] and 15% discount rate and a six times exit multiple. Uh my locked test showed that doubling the multiple almost flips
+[2:57] the decision. Second the stress test treats uh Oklo, X-Energy and Nano Nuclear like NuScale and I didn't
+[3:05] value them separately. Third, the holdings are from December, but the price data ends at September. That's the limitation I mentioned. And fourth, the
+[3:13] AI sees what I give it. Um, I showed in my validation record that it can pass the guard and still mix up uh gross and net.
+[3:23] Let's look at risks here. Here's what would make me change my mind. If NuScale announces uh a real binding uh reactor order, I'd redo the valuation.
+[3:33] If the best case gets to $11.51, I'd look at buying it again and I'd compare the exit multiple to other companies. Uh
+[3:42] if those reactor stocks grow enough inside NLR to break our limit in the stress test, I'd cut NLR um toward 10%.
+[3:50] If the sleeve's volatility hits 25%, uh we pause the pilot. And if the holdings and prices are more than a month apart,
+[3:58] we don't rely on the system until they are updated.
+[4:04] So to wrap up, I'm asking the committee for three things. One, confirm we didn't buy NuScale directly or we don't buy NuScale directly. Two, keep the
+[4:12] sleeve's uh pilot as is. And three, approve the system for decisions with one date limitation and require that
+[4:20] holding holdings get updated within a month of each price update. Thank you and thank you for listening.

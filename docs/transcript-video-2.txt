@@ -1,0 +1,58 @@
+FIN 439 Capstone - Video 2: Technical overview
+URL: https://www.youtube.com/watch?v=EQ5bihPCxCY
+Corrected transcript: started from YouTube auto-captions; finance terms, names, tickers, file names and numbers corrected; filler words kept.
+
+[0:02] All right, [clears throat] a quick note before I start. I use Claude to write the code and draft my documents, at my direction, and inside the system, I use
+[0:08] Purdue's GenAI Studio to read company filings. The analysis and decision are mine, and this is education, not investment advice. In this video, I'm
+[0:17] going to walk through the code and how the data flows and how you'd reproduce my results, and the test I think matters the most.
+[0:25] Let's go to my README. So, the repo has four main pieces. Uh the corporate folder is my project one NuScale model
+[0:32] unchanged. The investment folder is my project 2 portfolio model also unchanged. Um system.py is what connects
+[0:39] them and ai_component.py is the part that calls the AI. Um app.py is just a
+[0:47] screen and it shows whatever system.py gives it.
+[0:53] So let's start on the corporate side right here. Line 56. Uh this function loads the project one inputs uh the June
+[1:02] 30th balance sheet from the 10-Q and the September uh 1st price of $9.21.
+[1:10] Uh then it runs project one cash flow uh model for three scenarios. Um delayed and central both came out at zero.
+[1:18] Stronger ex execution is $6.77.
+[1:25] Uh let's go to line 36.
+[1:31] Uh then it calculates the gap. Um that's just value divided by price minus one.
+[1:36] Um I cap it at minus 100% because you can't lose more than you put in. It also applies my buy rule from project
+[1:45] one. [clears throat] I'd only consider buying it uh best case is at least 25% above the price. And here that's $11.51.
+[1:57] If we look to the bridge, uh this is the bridge. It's the one number that passes from NuScale side to the portfolio
+[2:04] side. It reads NLR's holding from VanEck dated uh December 9th. NuScale is 1.9%
+[2:13] uh then Oklo, X-Energy and Nano Nuclear altogether. That's 9.25%.
+[2:19] Um, the NLR shock is just that weight times the gap in the central cases.
+[2:26] That's -9 and a quarter percent and I want to be upfront treating those other three companies like NuScale as a stress assumption. I didn't actually value them
+[2:35] in the app. You can switch to NuScale only.
+[2:41] Let's look at the investment component on the portfolio side. Uh, this runs my project two search. It looks for the lowest uh risk mix that still earns 8%
+[2:49] with no fund over 40%. And it gets the same answer as project 2. Uh 15 XLE 0
+[2:56] XOP 40 AMLP 25 ICLN and 20 NLR still a pilot. Uh then it
+[3:02] backtests the mix and finds the worst point uh which was June 2022 at about
+[3:09] minus 11.8%. Um it drops the NLR shock right into that month. The worst drawdown is about minus 13.3
+[3:18] which is still well inside the minus 25% limit.
+[3:23] Let's look at the cross component. This is the cross component test.
+[3:28] Uh basically it asks does the disagreement between my two projects actually change anything? Uh it works backwards in two ways. First it finds
+[3:35] how big the NLR drop would have to be to break the limit. Uh that's about minus 80% in one month. Second, it finds how
+[3:43] much NLR's expected return uh would have to fall before the portfolio changes.
+[3:48] That's 36 points. Neither one is anywhere close. So, the answer is no.
+[3:57] The interface checks the interface check looks at every handoff, dates, currencies, units, and making sure it's the same company. One of them gets
+[4:06] flagged. Uh the holdings are from December 9th, but my price data ends uh September 30th. Uh that's 70 days apart.
+[4:15] And that's exactly what the system says.
+[4:17] Uh approve with the named limitation and not just approve.
+[4:25] Here is the AI piece. Um it sends the filing text to Purdue's GenAI Studio. The API key lives in a .env file that uh git ignores. So it never ends up on GitHub.
+[4:36] Um then the guard checks the answer. Um it has to be valid, a valid JSON. Every quote has to appear word for word in the
+[4:44] filing and every number has to show up inside its quote. Only things that pass can set off the trigger. And if the API is down, there is a manual option. Um it
+[4:52] shows you the exact prompt in the same guard checks whatever uh you paste
+[4:58] to reproduce everything. Uh you just follow the README, make a virtual environment, install the requirements,
+[5:05] run system.py um and the tests, which I will do right now.
+[5:18] Uh as we can see uh all 15 pass uh two of them check that I get uh my old
+[5:25] answer back um the $6.77 from project one and the same mix in pilot from project two. the rest test,
+[5:33] the math, the stress test, uh the date flag, and whether the guard um catches made-up quotes.
+[5:49] So, for my locked test, I picked uh the exit multiple. My project one feedback said that number wasn't well supported.
+[5:57] Uh so, it felt like the riskiest one. Uh I changed it from 6 to 12 before running anything with AI closed. I wrote down my
+[6:04] prediction and committed it uh at uh 2:01. Uh the script won't even run until it's committed. Uh then I ran it at 2:06.
+[6:20] I predicted the best case would go up to somewhere between $12 and $15. Um it went from $6.77 to $11.27. So, I had the
+[6:28] direction right, but I overshot. It landed just under uh it landed just under the $11.51 hurdle. So,
+[6:37] the decision didn't change. Uh the bridge didn't move either uh because it uses central cases and that's still zero.
+[6:48] Uh, if I had to point to one weakness, it's that the don't buy decisions is only about 2% away from flipping on a
+[6:55] number I haven't compared to other companies yet. The other one is the holdings date. Both of those are in my memo as things to watch. And everything
+[7:04] you've seen here, uh, you can rebuild from the README.
